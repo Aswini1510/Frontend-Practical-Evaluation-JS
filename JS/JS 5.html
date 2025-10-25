@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Front End Practical Assessments</title>
+        <style>
+              body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f9;
+      margin: 40px;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    form {
+      max-width: 600px;
+      background: white;
+      margin: 30px auto;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    }
+
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    button {
+      margin-top: 20px;
+      width: 100%;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #218838;
+    }
+
+    .error {
+      color: red;
+      font-size: 14px;
+      margin-top: 5px;
+    }
+
+    .success {
+      color: green;
+      font-weight: bold;
+      text-align: center;
+    }
+        </style>
+    </head>
+    <body>
+        <h1 style="text-align: center;">PRACTICAL EVALUATION -2</h1>
+        <h3 style="color: brown;">MODULE NAME:JavaScript </h3>
+        <h1 style="text-align: left;">5.</h1>
+       <h1>Checkout Form</h1>
+
+  <form id="checkoutForm" onsubmit="return validateForm()">
+    <label for="name">Full Name</label>
+    <input type="text" id="name" placeholder="Enter your full name">
+    <div class="error" id="nameError"></div>
+
+    <label for="email">Email Address</label>
+    <input type="email" id="email" placeholder="Enter your email">
+    <div class="error" id="emailError"></div>
+
+    <label for="address">Shipping Address</label>
+    <textarea id="address" rows="3" placeholder="Enter your address"></textarea>
+    <div class="error" id="addressError"></div>
+
+    <label for="card">Credit Card Number</label>
+    <input type="text" id="card" placeholder="1234 5678 9012 3456" maxlength="19">
+    <div class="error" id="cardError"></div>
+
+    <label for="expiry">Expiry Date (MM/YY)</label>
+    <input type="text" id="expiry" placeholder="MM/YY" maxlength="5">
+    <div class="error" id="expiryError"></div>
+
+    <label for="cvv">CVV</label>
+    <input type="text" id="cvv" placeholder="123" maxlength="3">
+    <div class="error" id="cvvError"></div>
+
+    <button type="submit">Submit Payment</button>
+    <p class="success" id="successMsg"></p>
+  </form>
+
+  <script>
+    function validateForm() {
+      
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const address = document.getElementById('address').value.trim();
+      const card = document.getElementById('card').value.trim();
+      const expiry = document.getElementById('expiry').value.trim();
+      const cvv = document.getElementById('cvv').value.trim();
+
+     
+      const nameError = document.getElementById('nameError');
+      const emailError = document.getElementById('emailError');
+      const addressError = document.getElementById('addressError');
+      const cardError = document.getElementById('cardError');
+      const expiryError = document.getElementById('expiryError');
+      const cvvError = document.getElementById('cvvError');
+      const successMsg = document.getElementById('successMsg');
+
+     
+      nameError.textContent = '';
+      emailError.textContent = '';
+      addressError.textContent = '';
+      cardError.textContent = '';
+      expiryError.textContent = '';
+      cvvError.textContent = '';
+      successMsg.textContent = '';
+
+      let valid = true;
+
+  
+      if (name === '') {
+        nameError.textContent = 'Full name is required';
+        valid = false;
+      }
+
+      
+      const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+      if (email === '') {
+        emailError.textContent = 'Email is required';
+        valid = false;
+      } else if (!emailPattern.test(email)) {
+        emailError.textContent = 'Enter a valid email address';
+        valid = false;
+      }
+
+      if (address === '') {
+        addressError.textContent = 'Address is required';
+        valid = false;
+      }
+
+      
+      const cardPattern = /^\d{4}\s?\d{4}\s?\d{4}\s?\d{4}$/;
+      if (card === '') {
+        cardError.textContent = 'Credit card number is required';
+        valid = false;
+      } else if (!cardPattern.test(card)) {
+        cardError.textContent = 'Enter a valid 16-digit card number';
+        valid = false;
+      }
+
+      const expiryPattern = /^(0[1-9]|1[0-2])\/\d{2}$/;
+      if (expiry === '') {
+        expiryError.textContent = 'Expiry date is required';
+        valid = false;
+      } else if (!expiryPattern.test(expiry)) {
+        expiryError.textContent = 'Enter expiry in MM/YY format';
+        valid = false;
+      }
+
+    
+      const cvvPattern = /^\d{3}$/;
+      if (cvv === '') {
+        cvvError.textContent = 'CVV is required';
+        valid = false;
+      } else if (!cvvPattern.test(cvv)) {
+        cvvError.textContent = 'CVV must be 3 digits';
+        valid = false;
+      }
+
+      if (valid) {
+        successMsg.textContent = '✅ Payment Submitted Successfully!';
+        document.getElementById('checkoutForm').reset();
+      }
+
+      return false; 
+    }
+  </script>
+    </body>
+</html>

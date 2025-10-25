@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Front End Practical Assessments</title>
+        <style>
+             body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f9;
+      margin: 40px;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    .cart {
+      max-width: 500px;
+      background: white;
+      margin: 30px auto;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      margin: 10px 0;
+      font-size: 18px;
+    }
+
+    hr {
+      margin: 20px 0;
+    }
+
+    .discount-section {
+      margin-top: 15px;
+    }
+
+    input[type="text"] {
+      padding: 10px;
+      width: 70%;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button {
+      padding: 10px 15px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    .total {
+      font-size: 20px;
+      font-weight: bold;
+      text-align: right;
+    }
+
+    .message {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    .valid {
+      color: green;
+    }
+
+    .invalid {
+      color: red;
+    }
+        </style>
+    </head>
+    <body>
+        <h1 style="text-align: center;">PRACTICAL EVALUATION -2</h1>
+        <h3 style="color: brown;">MODULE NAME:JavaScript </h3>
+        <h1 style="text-align: left;">6.</h1>
+        <h1>Checkout Summary</h1>
+
+  <div class="cart">
+    <div class="cart-item">
+      <span>Smart Watch (x2)</span>
+      <span>₹400</span>
+    </div>
+    <div class="cart-item">
+      <span>Head Phones (x1)</span>
+      <span>₹250</span>
+    </div>
+
+    <hr>
+
+    <div class="discount-section">
+      <label for="discountCode"><strong>Discount Code:</strong></label><br>
+      <input type="text" id="discountCode" placeholder="Enter discount code">
+      <button onclick="applyDiscount()">Apply</button>
+      <p id="discountMessage" class="message"></p>
+    </div>
+
+    <hr>
+
+    <p class="total" id="totalPrice">Total: ₹650</p>
+  </div>
+
+  <script>
+    let originalTotal = 650; 
+    let currentTotal = originalTotal;
+
+    function applyDiscount() {
+      const code = document.getElementById('discountCode').value.trim().toUpperCase();
+      const message = document.getElementById('discountMessage');
+      const totalDisplay = document.getElementById('totalPrice');
+
+      if (code === 'SAVE10') {
+        const discount = originalTotal * 0.10; 
+        currentTotal = originalTotal - discount;
+        totalDisplay.textContent = `Total after discount: ₹${currentTotal.toFixed(2)}`;
+        message.textContent = 'Discount applied! You saved 10%.';
+        message.className = 'message valid';
+      } else if (code === '') {
+        message.textContent = 'Please enter a discount code.';
+        message.className = 'message invalid';
+        totalDisplay.textContent = `Total: ₹${originalTotal.toFixed(2)}`;
+      } else {
+        message.textContent = 'Invalid discount code.';
+        message.className = 'message invalid';
+        totalDisplay.textContent = `Total: ₹${originalTotal.toFixed(2)}`;
+      }
+    }
+  </script>
+    </body>
+</html>

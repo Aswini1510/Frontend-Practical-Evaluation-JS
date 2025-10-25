@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Front End Practical Assessments</title>
+        <style>
+           body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f9;
+      margin: 40px;
+    }
+
+    h1, h2 {
+      text-align: center;
+    }
+
+    .product-list, .wishlist {
+      max-width: 700px;
+      margin: 30px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    }
+
+    .product {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 10px 0;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 10px;
+    }
+
+    button {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .cart-btn {
+      background-color: #28a745;
+      color: white;
+    }
+
+    .wishlist-btn {
+      background-color: #ff4081;
+      color: white;
+    }
+
+    .remove-btn {
+      background-color: #dc3545;
+      color: white;
+    }
+
+    button:hover {
+      opacity: 0.8;
+    }
+
+    .wishlist-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .empty {
+      text-align: center;
+      color: gray;
+      margin-top: 10px;
+    }
+  </style>
+        </style>
+    </head>
+    <body>
+        <h1 style="text-align: center;">PRACTICAL EVALUATION -2</h1>
+        <h3 style="color: brown;">MODULE NAME:JavaScript </h3>
+        <h1 style="text-align: left;">8.</h1>
+        <h1>Online Store</h1>
+
+ 
+  <div class="product-list">
+    <h2>Products</h2>
+    <div class="product">
+      <span>Apple - ₹50</span>
+      <div class="buttons">
+        <button class="cart-btn">Add to Cart</button>
+        <button class="wishlist-btn" onclick="addToWishlist('Apple', 50)">Add to Wishlist</button>
+      </div>
+    </div>
+
+    <div class="product">
+      <span>Banana - ₹20</span>
+      <div class="buttons">
+        <button class="cart-btn">Add to Cart</button>
+        <button class="wishlist-btn" onclick="addToWishlist('Banana', 20)">Add to Wishlist</button>
+      </div>
+    </div>
+
+    <div class="product">
+      <span>Orange - ₹30</span>
+      <div class="buttons">
+        <button class="cart-btn">Add to Cart</button>
+        <button class="wishlist-btn" onclick="addToWishlist('Orange', 30)">Add to Wishlist</button>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="wishlist">
+    <h2>My Wishlist</h2>
+    <div id="wishlistItems">
+      <p class="empty">No items in wishlist.</p>
+    </div>
+  </div>
+
+  <script>
+    let wishlist = [];
+
+    function addToWishlist(name, price) {
+      const existing = wishlist.find(item => item.name === name);
+      const wishlistContainer = document.getElementById('wishlistItems');
+
+      if (existing) {
+        alert(`${name} is already in your wishlist!`);
+        return;
+      }
+
+      wishlist.push({ name, price });
+      renderWishlist();
+    }
+
+    function removeFromWishlist(name) {
+      wishlist = wishlist.filter(item => item.name !== name);
+      renderWishlist();
+    }
+
+   
+    function renderWishlist() {
+      const wishlistContainer = document.getElementById('wishlistItems');
+      wishlistContainer.innerHTML = '';
+
+      if (wishlist.length === 0) {
+        wishlistContainer.innerHTML = '<p class="empty">No items in wishlist.</p>';
+        return;
+      }
+
+      wishlist.forEach(item => {
+        wishlistContainer.innerHTML += `
+          <div class="wishlist-item">
+            <span>${item.name} - ₹${item.price}</span>
+            <button class="remove-btn" onclick="removeFromWishlist('${item.name}')">Remove</button>
+          </div>
+        `;
+      });
+    }
+  </script>
+    </body>
+</html>

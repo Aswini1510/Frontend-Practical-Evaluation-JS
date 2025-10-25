@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Front End Practical Assessments</title>
+        <style>
+          body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f9;
+      padding: 40px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .product {
+      max-width: 600px;
+      margin: 20px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .stars {
+      display: flex;
+      justify-content: center;
+      gap: 5px;
+      margin-top: 10px;
+    }
+
+    .star {
+      font-size: 28px;
+      color: #ccc;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .star:hover,
+    .star.active {
+      color: gold;
+    }
+
+    .average {
+      margin-top: 10px;
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .product-name {
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+        </style>
+    </head>
+    <body>
+        <h1 style="text-align: center;">PRACTICAL EVALUATION -2</h1>
+        <h3 style="color: brown;">MODULE NAME:JavaScript </h3>
+        <h1 style="text-align: left;">7.</h1>
+         <h1>Product Rating System</h1>
+
+  <div class="product" id="product1">
+    <div class="product-name">Fastrack Smart Watch</div>
+    <div class="stars">
+      <span class="star" onclick="rateProduct('product1', 1)">★</span>
+      <span class="star" onclick="rateProduct('product1', 2)">★</span>
+      <span class="star" onclick="rateProduct('product1', 3)">★</span>
+      <span class="star" onclick="rateProduct('product1', 4)">★</span>
+      <span class="star" onclick="rateProduct('product1', 5)">★</span>
+    </div>
+    <div class="average" id="avg-product1">Average Rating: 0 (0 ratings)</div>
+  </div>
+
+  <div class="product" id="product2">
+    <div class="product-name">Apple iphone 16</div>
+    <div class="stars">
+      <span class="star" onclick="rateProduct('product2', 1)">★</span>
+      <span class="star" onclick="rateProduct('product2', 2)">★</span>
+      <span class="star" onclick="rateProduct('product2', 3)">★</span>
+      <span class="star" onclick="rateProduct('product2', 4)">★</span>
+      <span class="star" onclick="rateProduct('product2', 5)">★</span>
+    </div>
+    <div class="average" id="avg-product2">Average Rating: 0 (0 ratings)</div>
+  </div>
+
+  <div class="product" id="product3">
+    <div class="product-name">Boat Headset</div>
+    <div class="stars">
+      <span class="star" onclick="rateProduct('product3', 1)">★</span>
+      <span class="star" onclick="rateProduct('product3', 2)">★</span>
+      <span class="star" onclick="rateProduct('product3', 3)">★</span>
+      <span class="star" onclick="rateProduct('product3', 4)">★</span>
+      <span class="star" onclick="rateProduct('product3', 5)">★</span>
+    </div>
+    <div class="average" id="avg-product3">Average Rating: 0 (0 ratings)</div>
+  </div>
+
+  <script>
+    
+    const ratings = {
+      product1: [],
+      product2: [],
+      product3: []
+    };
+
+    function rateProduct(productId, rating) {
+      ratings[productId].push(rating);
+      updateAverage(productId);
+      highlightStars(productId, rating);
+    }
+
+    function updateAverage(productId) {
+      const allRatings = ratings[productId];
+      const avg = allRatings.reduce((a, b) => a + b, 0) / allRatings.length;
+      const avgElement = document.getElementById(`avg-${productId}`);
+      avgElement.textContent = `Average Rating: ${avg.toFixed(1)} (${allRatings.length} ratings)`;
+    }
+
+    function highlightStars(productId, rating) {
+      const stars = document.querySelectorAll(`#${productId} .star`);
+      stars.forEach((star, index) => {
+        star.classList.toggle('active', index < rating);
+      });
+    }
+  </script>
+    </body>
+</html>

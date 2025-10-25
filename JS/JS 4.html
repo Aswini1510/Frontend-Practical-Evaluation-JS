@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Front End Practical Assessments</title>
+        <style>
+             body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background: #f4f4f9;
+    }
+    h1 {
+      text-align: center;
+    }
+    .product-list, .cart {
+      max-width: 700px;
+      margin: 30px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    }
+    .product {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 10px 0;
+    }
+    button {
+      background-color: #28a745;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: 0.3s;
+    }
+    button:hover {
+      background-color: #218838;
+    }
+    .remove-btn {
+      background-color: #dc3545;
+    }
+    .remove-btn:hover {
+      background-color: #c82333;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      border-bottom: 1px solid #ddd;
+      padding: 10px;
+      text-align: center;
+    }
+    input[type="number"] {
+      width: 60px;
+      text-align: center;
+    }
+    .total {
+      text-align: right;
+      font-weight: bold;
+      font-size: 18px;
+      margin-top: 10px;
+    }
+    .filter-section {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .filter-section input {
+      width: 100px;
+      padding: 6px;
+    }
+    .filter-section button {
+      background-color: #007bff;
+    }
+    .filter-section button:hover {
+      background-color: #0056b3;
+    }
+        </style>
+    </head>
+    <body>
+        <h1 style="text-align: center;">PRACTICAL EVALUATION -2</h1>
+        <h3 style="color: brown;">MODULE NAME:JavaScript </h3>
+        <h1 style="text-align: left;">4.</h1>
+       <h1>Shopping Cart</h1>
+
+  
+  <div class="product-list">
+    <h2>Filter Products by Price</h2>
+    <div class="filter-section">
+      <label>Min Price: ₹</label>
+      <input type="number" id="min-price" placeholder="0">
+      <label>Max Price: ₹</label>
+      <input type="number" id="max-price" placeholder="100">
+      <button onclick="filterProducts()">Filter</button>
+      <button onclick="resetFilter()">Reset</button>
+    </div>
+
+  
+    <h2>Products</h2>
+    <div id="product-container"></div>
+  </div>
+
+  
+  <div class="cart">
+    <h2>Your Cart</h2>
+    <table id="cart-table">
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Price (₹)</th>
+          <th>Quantity</th>
+          <th>Subtotal (₹)</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="cart-body">
+        <tr><td colspan="5">No items in cart</td></tr>
+      </tbody>
+    </table>
+    <div class="total">Total: ₹<span id="total-price">0</span></div>
+  </div>
+
+  <script>
+
+    const products = [
+      { name: "Apple", price: 50 },
+      { name: "Banana", price: 20 },
+      { name: "Orange", price: 30 },
+      { name: "Mango", price: 80 },
+      { name: "Pineapple", price: 120 },
+      { name: "Grapes", price: 60 }
+    ];
+
+    let filteredProducts = [...products];
+    let cart = [];
+
+ 
+    function renderProducts() {
+      const container = document.getElementById('product-container');
+      container.innerHTML = '';
+      if (filteredProducts.length === 0) {
+        container.innerHTML = '<p>No products found in this price range.</p>';
+        return;
+      }
+
+      filteredProducts.forEach(product => {
+        container.innerHTML += `
+          <div class="product">
+            <span>${product.name}</span>
+            <span>₹${product.price}</span>
+            <button onclick="addToCart('${product.name}', ${product.price})">Add to Cart</button>
+          </div>
+        `;
+      });
+    }
+
+
+    function filterProducts() {
+      const min = parseFloat(document.getElementById('min-price').value) || 0;
+      const max = parseFloat(document.getElementById('max-price').value) || Infinity;
+      filteredProducts = products.filter(p => p.price >= min && p.price <= max);
+      renderProducts();
+    }
+
+   
+    function resetFilter() {
+      document.getElementById('min-price').value = '';
+      document.getElementById('max-price').value = '';
+      filteredProducts = [...products];
+      renderProducts();
+    }
+
+  
+    function addToCart(name, price) {
+      const existingItem = cart.find(item => item.name === name);
+      if (existingItem) {
+        existingItem.quantity++;
+      } else {
+        cart.push({ name, price, quantity: 1 });
+      }
+      renderCart();
+    }
+
+    
+    function updateQuantity(name, quantity) {
+      const item = cart.find(i => i.name === name);
+      if (item) {
+        item.quantity = parseInt(quantity);
+        if (item.quantity <= 0) removeFromCart(name);
+      }
+      renderCart();
+    }
+
+  
+    function removeFromCart(name) {
+      cart = cart.filter(i => i.name !== name);
+      renderCart();
+    }
+
+    function calculateTotal() {
+      return cart.reduce((total, item) => total + item.price * item.quantity, 0);
+    }
+
+    function renderCart() {
+      const cartBody = document.getElementById('cart-body');
+      const totalPrice = document.getElementById('total-price');
+      cartBody.innerHTML = '';
+
+      if (cart.length === 0) {
+        cartBody.innerHTML = '<tr><td colspan="5">No items in cart</td></tr>';
+      } else {
+        cart.forEach(item => {
+          const subtotal = item.price * item.quantity;
+          cartBody.innerHTML += `
+            <tr>
+              <td>${item.name}</td>
+              <td>${item.price}</td>
+              <td><input type="number" value="${item.quantity}" min="1" onchange="updateQuantity('${item.name}', this.value)"></td>
+              <td>${subtotal}</td>
+              <td><button class="remove-btn" onclick="removeFromCart('${item.name}')">Remove</button></td>
+            </tr>
+          `;
+        });
+      }
+
+      totalPrice.textContent = calculateTotal();
+    }
+    renderProducts();
+  </script>
+    </body>
+</html>

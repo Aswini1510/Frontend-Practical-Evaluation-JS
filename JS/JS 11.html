@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Front End Practical Assessments</title>
+        <style>
+           body {
+      font-family: Arial, sans-serif;
+      padding: 40px;
+      background: #f4f4f9;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .language-buttons {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .language-buttons button {
+      margin: 0 10px;
+      padding: 10px 20px;
+      border: none;
+      background: #007bff;
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    .language-buttons button:hover {
+      background: #0056b3;
+    }
+
+    .content {
+      max-width: 700px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    }
+
+    p {
+      font-size: 18px;
+      line-height: 1.6;
+    }
+        </style>
+    </head>
+    <body>
+        <h1 style="text-align: center;">PRACTICAL EVALUATION -2</h1>
+        <h3 style="color: brown;">MODULE NAME:JavaScript </h3>
+        <h1 style="text-align: left;">11.</h1>
+         <h1 id="title">Welcome to Our Website</h1>
+
+  <div class="language-buttons">
+    <button onclick="changeLanguage('en')">English</button>
+    <button onclick="changeLanguage('es')">Español</button>
+    <button onclick="changeLanguage('fr')">Français</button>
+  </div>
+
+  <div class="content">
+    <p id="paragraph1">We provide the best products for your daily needs.</p>
+    <p id="paragraph2">Feel free to browse and shop from our collection.</p>
+    <p id="paragraph3">Contact our support for any queries.</p>
+  </div>
+
+  <script>
+ 
+    const translations = {
+      en: {
+        title: "Welcome to Our Website",
+        paragraph1: "We provide the best products for your daily needs.",
+        paragraph2: "Feel free to browse and shop from our collection.",
+        paragraph3: "Contact our support for any queries."
+      },
+      es: {
+        title: "Bienvenido a Nuestro Sitio Web",
+        paragraph1: "Ofrecemos los mejores productos para sus necesidades diarias.",
+        paragraph2: "Siéntase libre de navegar y comprar de nuestra colección.",
+        paragraph3: "Contacte a nuestro soporte para cualquier consulta."
+      },
+      fr: {
+        title: "Bienvenue sur Notre Site Web",
+        paragraph1: "Nous proposons les meilleurs produits pour vos besoins quotidiens.",
+        paragraph2: "N'hésitez pas à parcourir et acheter dans notre collection.",
+        paragraph3: "Contactez notre support pour toute question."
+      }
+    };
+
+
+    function changeLanguage(lang) {
+      document.getElementById('title').textContent = translations[lang].title;
+      document.getElementById('paragraph1').textContent = translations[lang].paragraph1;
+      document.getElementById('paragraph2').textContent = translations[lang].paragraph2;
+      document.getElementById('paragraph3').textContent = translations[lang].paragraph3;
+    }
+  </script>
+    </body>
+</html>

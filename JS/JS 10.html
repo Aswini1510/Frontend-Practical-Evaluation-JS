@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Front End Practical Assessments</title>
+        <style>
+           body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background: #f8f8f8;
+    }
+    .container {
+      max-width: 700px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+    }
+    th, td {
+      padding: 10px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+    th {
+      background-color: #f3f3f3;
+    }
+    .section {
+      margin-bottom: 20px;
+    }
+    .summary {
+      background: #f9f9f9;
+      padding: 15px;
+      border-radius: 5px;
+    }
+    .total {
+      font-weight: bold;
+      font-size: 1.2em;
+      color: #2a7b2a;
+      text-align: right;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      background: #28a745;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background: #218838;
+    }
+        </style>
+    </head>
+    <body>
+        <h1 style="text-align: center;">PRACTICAL EVALUATION -2</h1>
+        <h3 style="color: brown;">MODULE NAME:JavaScript </h3>
+        <h1 style="text-align: left;">10.</h1>
+         <div class="container">
+    <h2>Order Summary</h2>
+
+    <div class="section">
+      <h3>Purchased Items</h3>
+      <table id="orderItems">
+        <tr>
+          <th>Product</th>
+          <th>Quantity</th>
+          <th>Price (₹)</th>
+          <th>Total (₹)</th>
+        </tr>
+      </table>
+    </div>
+
+    <div class="section summary">
+      <h3>Shipping Information</h3>
+      <p><strong>Name:</strong> <span id="shipName"></span></p>
+      <p><strong>Address:</strong> <span id="shipAddress"></span></p>
+      <p><strong>Email:</strong> <span id="shipEmail"></span></p>
+    </div>
+
+    <div class="section summary">
+      <h3>Payment Method</h3>
+      <p id="paymentMethod"></p>
+    </div>
+
+    <div class="section total">
+      Final Total: ₹<span id="finalTotal"></span>
+    </div>
+
+    <button class="btn" onclick="alert('Thank you for your purchase!')">Confirm Order</button>
+  </div>
+
+  <script>
+    
+    const order = {
+      items: [
+        { name: "Wireless Mouse", qty: 2, price: 799 },
+        { name: "Mechanical Keyboard", qty: 1, price: 2999 },
+        { name: "USB-C Cable", qty: 3, price: 299 }
+      ],
+      shipping: {
+        name: "Aswini Kumar",
+        address: "123, Green Street, Chennai",
+        email: "aswini@example.com"
+      },
+      payment: "Credit Card (**** **** **** 4321)"
+    };
+
+
+    const table = document.getElementById("orderItems");
+    let total = 0;
+    order.items.forEach(item => {
+      const row = document.createElement("tr");
+      const itemTotal = item.qty * item.price;
+      total += itemTotal;
+      row.innerHTML = `
+        <td>${item.name}</td>
+        <td>${item.qty}</td>
+        <td>${item.price}</td>
+        <td>${itemTotal}</td>
+      `;
+      table.appendChild(row);
+    });
+
+   
+    document.getElementById("shipName").textContent = order.shipping.name;
+    document.getElementById("shipAddress").textContent = order.shipping.address;
+    document.getElementById("shipEmail").textContent = order.shipping.email;
+
+   
+    document.getElementById("paymentMethod").textContent = order.payment;
+
+   
+    document.getElementById("finalTotal").textContent = total.toFixed(2);
+  </script>
+    </body>
+</html>
